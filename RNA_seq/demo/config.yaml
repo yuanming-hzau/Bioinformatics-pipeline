@@ -1,0 +1,52 @@
+#数据路径  
+rawdata_path=/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/demo/rawdata
+rawdata_suffix=fq.gz
+
+#主要控制
+cleandata_output=/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/demo/result
+ref_genome=/data_group/lijianbo/lijianbo5/kiz_data_transmit/genomeref/pig/genome11hisat2buildNCBI/GCF_000003025.6_Sscrofa11.1_genomic
+ref_genome_path=/data_group/lijianbo/lijianbo5/kiz_data_transmit/genomeref/pig/genome11hisat2buildNCBI/
+clean_gtf=/data_group/lijianbo/lijianbo3/yuanming/analysis/RNA_SEQ/OCT4_pig/gtf_check/okgeneid.gtf
+
+
+
+#差异分组
+
+sample=AA:AA1,AA2,AA3;AG:AG1,AG2,AG3;GG:GG1,GG2,GG3
+
+diff_group=GG_vs_AA;AG_vs_AA;GG_vs_AG
+##go注释
+
+go=org.Ss.eg.db
+kegg=scc
+
+
+#软件路径
+hisat2=source activate vep_env
+stringtie=source activate rex_env
+featureCounts=source activate gatk
+DEseq2=source activate r4_py37_env
+enrichment=source activate r4_py37_env
+
+
+
+
+
+bwa=/opt/service/fermi.kit/bwa
+picard=source activate reseq_env
+MarkDuplicatesSpark=source activate gatk
+
+#脚本路徑
+merge_fpkm=/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/script/merge_fpkm.py
+merge_count=/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/script/merge_count.py
+split_count_file=/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/script/split_count_file.py
+check_diff_gene=/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/script/diff_gene_check.py
+diff_vision=/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/script/diff_vision.R
+
+
+
+
+#问题参考
+check_gtf_script=/data_group/lijianbo/lijianbo3/yuanming/analysis/RNA_SEQ/OCT4_pig/gtf_check 
+
+

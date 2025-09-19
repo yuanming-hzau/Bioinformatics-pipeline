@@ -1,0 +1,8 @@
+library(DESeq2)
+mycounts <- read.table("/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/demo/result/4.diff_expressment_gene/AG_vs_AA/sample_count", header = T, row.names = 1)
+col=read.table("/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/demo/result/4.diff_expressment_gene/AG_vs_AA/coldata", header = T, row.names = 1)
+dds <- DESeqDataSetFromMatrix(countData = mycounts,colData =col,design = ~ condition)
+dds <- DESeq(dds)
+resSFtreatment <- results(dds, cooksCutoff =FALSE, contrast=c("condition",'AG','AA'))
+out_test = as.data.frame(resSFtreatment)
+write.table(out_test, file='/data_group/lijianbo/lijianbo3/yuanming/pipline/RNA_seq/demo/result/4.diff_expressment_gene/AG_vs_AA/AG_vs_AA.diff.xls', row.names = TRUE , sep="\t")

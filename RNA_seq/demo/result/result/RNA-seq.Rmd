@@ -1,0 +1,143 @@
+---
+title: "RNAseq_test"
+author: "袁明"
+date: "2025-07-08"
+
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+## RNA-seq结果展示
+
+结果展示内容包括表达量表格和差异基因分析内容
+
+
+## 基因表达情况 {.tabset}
+
+
+### 基因表达Counts_number
+
+
+```{r, echo=FALSE}
+
+library(DT)
+df1 <- read.csv("1.quantification/sample_count.xls",sep='\t')
+datatable(df1, options = list(scrollX = TRUE, scrollY = "400px", pageLength = 20))
+```
+
+
+### 基因表达Counts_number
+
+
+```{r, echo=FALSE}
+
+library(DT)
+df1 <- read.csv("1.quantification/sample_fpkm.xls",sep='\t')
+datatable(df1, options = list(scrollX = TRUE, scrollY = "400px", pageLength = 20))
+```
+
+
+
+
+## 差异基因火山图
+
+
+```{r, echo=FALSE}
+library(slickR)
+library(htmltools)
+# 图片文件名列表
+imgs <- c("2.diff_annalysis/MO-16.5h_vs_control-16.5h/MO-16.5h_vs_control-16.5h.volcano.png","2.diff_annalysis/mRNA-16.5h_vs_control-16.5h/mRNA-16.5h_vs_control-16.5h.volcano.png","2.diff_annalysis/mRNA-16.5h_vs_MO-16.5h/mRNA-16.5h_vs_MO-16.5h.volcano.png","2.diff_annalysis/MO-8h_vs_control-8h/MO-8h_vs_control-8h.volcano.png","2.diff_annalysis/mRNA-8h_vs_control-8h/mRNA-8h_vs_control-8h.volcano.png","2.diff_annalysis/mRNA-8h_vs_MO-8h/mRNA-8h_vs_MO-8h.volcano.png")
+
+# 创建轮播图
+slickR(
+  lapply(imgs, function(x) {
+    tags$img(src = x, style = "height:400px; display:block; margin:auto;")
+  }))
+```
+<hr>
+
+
+## 差异GO富集分析柱状图
+
+```{r, echo=FALSE}
+library(slickR)
+library(htmltools)
+# 图片文件名列表
+imgs <- c("2.diff_annalysis//MO-16.5h_vs_control-16.5h/MO-16.5h_vs_control-16.5h.up.go_enrich.bar.png","2.diff_annalysis//mRNA-16.5h_vs_control-16.5h/mRNA-16.5h_vs_control-16.5h.up.go_enrich.bar.png","2.diff_annalysis//mRNA-16.5h_vs_MO-16.5h/mRNA-16.5h_vs_MO-16.5h.up.go_enrich.bar.png","2.diff_annalysis//MO-8h_vs_control-8h/MO-8h_vs_control-8h.up.go_enrich.bar.png","2.diff_annalysis//mRNA-8h_vs_control-8h/mRNA-8h_vs_control-8h.up.go_enrich.bar.png","2.diff_annalysis//mRNA-8h_vs_MO-8h/mRNA-8h_vs_MO-8h.up.go_enrich.bar.png")
+
+# 创建轮播图
+slickR(
+  lapply(imgs, function(x) {
+    tags$img(src = x, style = "height:400px; display:block; margin:auto;")
+  }))
+```
+<hr>
+
+
+## 差异基因GO富集表格 {.tabset}
+
+### MO-16.5h_vs_control-16.5h
+
+
+```{r, echo=FALSE}
+
+library(DT)
+df1 <- read.csv("/data_group/lijianbo/lijianbo3/yuanming/analysis/RNA_SEQ/wang_zb/result/result/2.diff_annalysis/MO-16.5h_vs_control-16.5h/MO-16.5h_vs_control-16.5h.down.go_enrich.xls",sep='\t')
+datatable(df1, options = list(scrollX = TRUE, scrollY = "400px", pageLength = 20))
+```
+
+### mRNA-16.5h_vs_control-16.5h
+
+
+```{r, echo=FALSE}
+
+library(DT)
+df1 <- read.csv("/data_group/lijianbo/lijianbo3/yuanming/analysis/RNA_SEQ/wang_zb/result/result/2.diff_annalysis/mRNA-16.5h_vs_control-16.5h/mRNA-16.5h_vs_control-16.5h.down.go_enrich.xls",sep='\t')
+datatable(df1, options = list(scrollX = TRUE, scrollY = "400px", pageLength = 20))
+```
+
+### mRNA-16.5h_vs_MO-16.5h
+
+
+```{r, echo=FALSE}
+
+library(DT)
+df1 <- read.csv("/data_group/lijianbo/lijianbo3/yuanming/analysis/RNA_SEQ/wang_zb/result/result/2.diff_annalysis/mRNA-16.5h_vs_MO-16.5h/mRNA-16.5h_vs_MO-16.5h.down.go_enrich.xls",sep='\t')
+datatable(df1, options = list(scrollX = TRUE, scrollY = "400px", pageLength = 20))
+```
+
+### MO-8h_vs_control-8h
+
+
+```{r, echo=FALSE}
+
+library(DT)
+df1 <- read.csv("/data_group/lijianbo/lijianbo3/yuanming/analysis/RNA_SEQ/wang_zb/result/result/2.diff_annalysis/MO-8h_vs_control-8h/MO-8h_vs_control-8h.down.go_enrich.xls",sep='\t')
+datatable(df1, options = list(scrollX = TRUE, scrollY = "400px", pageLength = 20))
+```
+
+### mRNA-8h_vs_control-8h
+
+
+```{r, echo=FALSE}
+
+library(DT)
+df1 <- read.csv("/data_group/lijianbo/lijianbo3/yuanming/analysis/RNA_SEQ/wang_zb/result/result/2.diff_annalysis/mRNA-8h_vs_control-8h/mRNA-8h_vs_control-8h.down.go_enrich.xls",sep='\t')
+datatable(df1, options = list(scrollX = TRUE, scrollY = "400px", pageLength = 20))
+```
+
+### mRNA-8h_vs_MO-8h
+
+
+```{r, echo=FALSE}
+
+library(DT)
+df1 <- read.csv("/data_group/lijianbo/lijianbo3/yuanming/analysis/RNA_SEQ/wang_zb/result/result/2.diff_annalysis/mRNA-8h_vs_MO-8h/mRNA-8h_vs_MO-8h.down.go_enrich.xls",sep='\t')
+datatable(df1, options = list(scrollX = TRUE, scrollY = "400px", pageLength = 20))
+```
